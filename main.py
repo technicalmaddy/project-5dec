@@ -31,7 +31,7 @@ def create_empolyee(employee:Employee):
     new_employee = employee.model_dump()
     new_employee["id"] = len(employees) + 1
 
-    employee.append(new_employee)
+    employees.append(new_employee)
 
     return{
         "massage": "employee created successfully",
