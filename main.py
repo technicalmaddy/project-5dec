@@ -52,7 +52,7 @@ def get_employee(employee_id:int):
     )
 
 #update employee
-@app.put("/employees/{employees_id}")
+@app.put("/employees/{employee_id}")
 def update_employee(employee_id:int,employee:Employee):
 
     for index, existing in enumerate(employees):
@@ -61,7 +61,7 @@ def update_employee(employee_id:int,employee:Employee):
             updated = employee.model_dump()
             updated["id"] = "employee_id"
 
-            employee[index]= updated
+            employees[index] = updated
 
             return{
                 "massage": "employee update successfully",
